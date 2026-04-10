@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>MoneyLife - Smart Finance</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="app-container glass-panel">
+      <header class="app-header">
+        <h1 class="brand-logo">MoneyLife</h1>
+        <div class="header-actions">
+          <button id="btnPrivacy" title="Mode Privasi">
+            <i class="fa-solid fa-eye-slash"></i>
+          </button>
+          <button id="btnTheme" title="Ganti Tema">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button id="btnLogout" title="Keluar" style="display: none;">
+            <i class="fa-solid fa-arrow-right-from-bracket" style="color: var(--danger);"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="page-login" class="page active">
+        <div class="form-container glass-element" style="margin-top: 2rem;">
+          <h2 style="text-align: center; margin-bottom: 20px;" id="loginTitle">Masuk ke MoneyLife</h2>
+          <form id="authForm">
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="authUsername" placeholder="Masukkan username" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="authPassword" placeholder="Masukkan kata sandi" required />
+            </div>
+            <button type="submit" class="btn-save" id="btnAuth">
+              Masuk
+            </button>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+              Belum punya akun? <span id="toggleAuth" style="color: var(--primary); font-weight: bold; cursor: pointer;">Daftar di sini</span>
+            </p>
+          </form>
+        </div>
+      </main>
+
+      <main id="page-home" class="page">
+        <div class="balance-card glass-element">
+          <p>Total Saldo</p>
+          <h1 class="money-text" id="mainBalance">Rp 0</h1>
+        </div>
+
+        <div class="filter-section glass-element">
+          <label for="timeFilter"
+            ><i class="fa-solid fa-calendar-days"></i> Filter Waktu:</label
+          >
+          <select id="timeFilter">
+            <option value="semua">Semua Waktu</option>
+            <option value="bulan_ini">Bulan Ini</option>
+            <option value="bulan_lalu">Bulan Lalu</option>
+            <option value="lewat">Bulan Sebelumnya (Lewat)</option>
+          </select>
+        </div>
+
+        <div class="chart-container glass-element">
+          <h3><i class="fa-solid fa-chart-column"></i> Statistik Keuangan</h3>
+          <canvas id="financeChart"></canvas>
+        </div>
+
+        <div class="list-section glass-element">
+          <h3><i class="fa-solid fa-fire"></i> Pengeluaran Teratas</h3>
+          <ul id="topExpensesList" class="transaction-list"></ul>
+        </div>
+
+        <div class="list-section glass-element">
+          <h3>
+            <i class="fa-solid fa-clock-rotate-left"></i> Transaksi Terkini
+          </h3>
+          <ul id="recentList" class="transaction-list"></ul>
+        </div>
+      </main>
+
+      <main id="page-add" class="page">
+        <div class="form-container glass-element">
+          <div class="scan-action">
+            <button id="btnScan" class="btn-scan">
+              <i class="fa-solid fa-camera-viewfinder"></i> Scan Struk Otomatis
+            </button>
+          </div>
+
+          <form id="trxForm">
+            <div class="form-group">
+              <label>Nominal</label>
+              <input
+                type="text"
+                id="inputAmount"
+                placeholder="Rp 0"
+                class="input-massive"
+                required
+              />
+            </div>
+
+            <div class="form-group row-group">
+              <button type="button" class="type-btn active" data-type="keluar">
+                <i class="fa-solid fa-arrow-trend-down"></i> Pengeluaran
+              </button>
+              <button type="button" class="type-btn" data-type="masuk">
+                <i class="fa-solid fa-arrow-trend-up"></i> Pemasukan
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label>Kategori</label>
+              <select id="inputCategory">
+                <option value="Makanan">Makanan & Minuman</option>
+                <option value="Kampus">Kebutuhan Kampus</option>
+                <option value="Transportasi">Transportasi</option>
+                <option value="Gaji">Gaji / Pendapatan</option>
+                <option value="Tagihan">Tagihan & Utilitas</option>
+                <option value="Hiburan">Hiburan & Main</option>
+                <option value="Lainnya">Lainnya (Tambah Baru)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Keterangan</label>
+              <input
+                type="text"
+                id="inputDesc"
+                placeholder="Contoh: Beli Kopi"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-save">
+              <i class="fa-solid fa-check-circle"></i> Simpan Transaksi
+            </button>
+          </form>
+        </div>
+      </main>
+
+      <main id="page-settings" class="page">
+        <div class="settings-list glass-element">
+          <div class="setting-item">
+            <span><i class="fa-solid fa-calendar-week"></i> Awal Minggu</span>
+            <select>
+              <option>Senin</option>
+              <option>Minggu</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <span><i class="fa-solid fa-calendar-day"></i> Awal Bulan</span>
+            <select>
+              <option>Tanggal 1</option>
+              <option>Tanggal 25 (Gajian)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <span><i class="fa-solid fa-calendar"></i> Awal Tahun</span>
+            <select>
+              <option>1 Januari</option>
+              <option>Tahun Ajaran Baru</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <span><i class="fa-solid fa-language"></i> Bahasa</span>
+            <select>
+              <option>Indonesia</option>
+              <option>English</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <span
+              ><i class="fa-solid fa-file-invoice-dollar"></i> Masuk
+              Laporan</span
+            >
+            <input type="checkbox" checked />
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav glass-element" id="bottomNav" style="display: none;">
+        <button class="nav-item active" onclick="navigate('home')">
+          <i class="fa-solid fa-layer-group"></i><span>Ringkasan</span>
+        </button>
+        <div class="nav-fab" onclick="navigate('add')">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <button class="nav-item" onclick="navigate('settings')">
+          <i class="fa-solid fa-sliders"></i><span>Pengaturan</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

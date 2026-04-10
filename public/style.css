@@ -1,0 +1,374 @@
+:root {
+  --bg-color: #e0e5ec;
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+  --primary: #6c5ce7;
+  --primary-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  --danger: #ff7675;
+  --success: #00b894;
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.6);
+}
+
+body.dark-mode {
+  --bg-color: #1e1e24;
+  --text-main: #f5f6fa;
+  --text-muted: #b2bec3;
+  --glass-bg: rgba(30, 30, 36, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* Bentuk Abstrak di Background untuk memperkuat efek Glass */
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: -1;
+  animation: float 10s infinite ease-in-out alternate;
+}
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: #a29bfe;
+  top: -50px;
+  left: -50px;
+  opacity: 0.5;
+}
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: #74b9ff;
+  bottom: -100px;
+  right: -50px;
+  opacity: 0.4;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(30px, 50px);
+  }
+}
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 90px;
+}
+
+/* Komponen Glassmorphism Utama */
+.glass-element {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Header & Logo MoneyLife */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 20px;
+  align-items: center;
+}
+.brand-logo {
+    font-family: "Poppins ", cursive;
+    font-size: 2.2rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.header-actions button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-main);
+  margin-left: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Transisi Liquid / iOS 26 Vibe */
+.page {
+  display: none;
+  padding: 0 20px;
+  /* Efek pantulan cairan */
+  animation: liquidBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+.page.active {
+  display: block;
+}
+
+@keyframes liquidBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Kartu & Elemen UI */
+.balance-card {
+  padding: 30px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.balance-card p {
+  opacity: 0.8;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.balance-card h1 {
+  font-size: 2.5rem;
+  margin-top: 5px;
+  color: var(--primary);
+}
+
+body.privacy-on .money-text {
+  filter: blur(8px);
+  transition: 0.3s;
+}
+
+.filter-section,
+.chart-container,
+.list-section,
+.form-container,
+.settings-list {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+h3 i {
+  color: var(--primary);
+  margin-right: 8px;
+}
+
+/* List Transaksi dengan Icon Keren */
+.transaction-list {
+  list-style: none;
+}
+.transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+.transaction-list li:last-child {
+  border: none;
+}
+.trx-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.trx-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  background: var(--glass-bg);
+  color: var(--primary);
+}
+.text-danger {
+  color: var(--danger);
+  font-weight: bold;
+}
+.text-success {
+  color: var(--success);
+  font-weight: bold;
+}
+
+/* Form Styling */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+input,
+select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+input:focus,
+select:focus {
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(108, 92, 231, 0.2);
+}
+body.dark-mode input,
+body.dark-mode select {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.input-massive {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+  text-align: right;
+  background: transparent !important;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  border-radius: 0;
+}
+.row-group {
+  display: flex;
+  gap: 15px;
+}
+.type-btn {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  background: var(--glass-bg);
+  color: var(--text-muted);
+  transition: 0.3s;
+}
+.type-btn.active[data-type="keluar"] {
+  background: var(--danger);
+  color: white;
+}
+.type-btn.active[data-type="masuk"] {
+  background: var(--success);
+  color: white;
+}
+
+.btn-save,
+.btn-scan {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+.btn-save {
+  background: var(--primary-gradient);
+  color: white;
+  margin-top: 10px;
+}
+.btn-scan {
+  background: var(--glass-bg);
+  color: var(--text-main);
+  margin-bottom: 20px;
+  border: 1px solid var(--glass-border);
+}
+.btn-save:active,
+.btn-scan:active {
+  transform: scale(0.95);
+}
+
+/* Settings */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--glass-border);
+  font-weight: 500;
+}
+.setting-item select,
+.setting-item input {
+  width: auto;
+  padding: 8px 12px;
+}
+
+/* Bottom Nav Floating */
+.bottom-nav {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  z-index: 1000;
+}
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.nav-item i {
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+}
+.nav-item.active {
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+.nav-fab {
+  background: var(--primary-gradient);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transform: translateY(-25px);
+  box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4);
+  border: 4px solid var(--bg-color);
+  transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.nav-fab:hover {
+  transform: translateY(-30px) scale(1.05);
+}
