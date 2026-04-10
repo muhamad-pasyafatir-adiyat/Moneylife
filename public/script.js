@@ -266,12 +266,13 @@ function renderDashboard() {
   const sortedTrx = [...filteredTrx].sort((a, b) => b.id - a.id);
 
   sortedTrx.forEach((trx, index) => {
+    const amount = parseFloat(trx.amount);
     if (trx.type === "masuk") {
-      total += trx.amount;
-      chartIncome += trx.amount;
+      total += amount;
+      chartIncome += amount;
     } else {
-      total -= trx.amount;
-      chartExpense += trx.amount;
+      total -= amount;
+      chartExpense += amount;
     }
 
     if (index < 5) {
@@ -288,7 +289,7 @@ function renderDashboard() {
                     </div>
                 </div>
                 <div class="money-text ${isMasuk ? "text-success" : "text-danger"}">
-                    ${isMasuk ? "+" : "-"} ${formatRupiah(trx.amount)}
+                    ${isMasuk ? "+" : "-"} ${formatRupiah(parseFloat(trx.amount))}
                 </div>
             `;
       recentList.appendChild(li);
@@ -315,7 +316,7 @@ function renderDashboard() {
                 <div class="trx-icon"><i class="fa-solid ${iconClass}"></i></div>
                 <span>${trx.category}</span>
             </div>
-            <span class="money-text text-danger">${formatRupiah(trx.amount)}</span>
+            <span class="money-text text-danger">${formatRupiah(parseFloat(trx.amount))}</span>
         `;
     topExpensesList.appendChild(li);
   });

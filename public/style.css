@@ -143,9 +143,10 @@ body {
   font-weight: 600;
 }
 .balance-card h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.8rem, 8vw, 2.5rem);
   margin-top: 5px;
   color: var(--primary);
+  word-break: break-all;
 }
 
 body.privacy-on .money-text {
