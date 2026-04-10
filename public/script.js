@@ -7,8 +7,8 @@ let myChart = null;
 let token = localStorage.getItem("moneylife_token");
 let isLoginMode = true;
 
-// API URL (Ganti bila di-hosting)
-const API_URL = "http://localhost:3000/api";
+// API URL (Relatif agar berjalan otomatis di Vercel mapun Lokal)
+const API_URL = "/api";
 
 // Pemetaan Kategori ke Ikon FontAwesome Modern
 const categoryIcons = {
